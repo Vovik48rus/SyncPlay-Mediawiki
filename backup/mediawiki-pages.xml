@@ -1,0 +1,258 @@
+
+*******************************************************************************
+NOTE: Do not run maintenance scripts directly, use maintenance/run.php instead!
+      Running scripts directly has been deprecated in MediaWiki 1.40.
+      It may not work for some (or any) scripts in the future.
+*******************************************************************************
+
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.11/ http://www.mediawiki.org/xml/export-0.11.xsd" version="0.11" xml:lang="ru">
+  <siteinfo>
+    <sitename>myWiki</sitename>
+    <dbname>my_wiki</dbname>
+    <base>http://192.168.36.184:8080/index.php/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0</base>
+    <generator>MediaWiki 1.45.3</generator>
+    <case>first-letter</case>
+    <namespaces>
+      <namespace key="-2" case="first-letter">Медиа</namespace>
+      <namespace key="-1" case="first-letter">Служебная</namespace>
+      <namespace key="0" case="first-letter" />
+      <namespace key="1" case="first-letter">Обсуждение</namespace>
+      <namespace key="2" case="first-letter">Участник</namespace>
+      <namespace key="3" case="first-letter">Обсуждение участника</namespace>
+      <namespace key="4" case="first-letter">MyWiki</namespace>
+      <namespace key="5" case="first-letter">Обсуждение MyWiki</namespace>
+      <namespace key="6" case="first-letter">Файл</namespace>
+      <namespace key="7" case="first-letter">Обсуждение файла</namespace>
+      <namespace key="8" case="first-letter">MediaWiki</namespace>
+      <namespace key="9" case="first-letter">Обсуждение MediaWiki</namespace>
+      <namespace key="10" case="first-letter">Шаблон</namespace>
+      <namespace key="11" case="first-letter">Обсуждение шаблона</namespace>
+      <namespace key="12" case="first-letter">Справка</namespace>
+      <namespace key="13" case="first-letter">Обсуждение справки</namespace>
+      <namespace key="14" case="first-letter">Категория</namespace>
+      <namespace key="15" case="first-letter">Обсуждение категории</namespace>
+    </namespaces>
+  </siteinfo>
+  <page>
+    <title>Заглавная страница</title>
+    <ns>0</ns>
+    <id>1</id>
+    <revision>
+      <id>1</id>
+      <timestamp>2026-04-26T19:24:56Z</timestamp>
+      <contributor>
+        <username>MediaWiki default</username>
+        <id>1</id>
+      </contributor>
+      <origin>1</origin>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="1030" sha1="mbpqtir3kv6nje91ox8qhit10ifhnuu" xml:space="preserve">&lt;strong&gt;MediaWiki успешно установлена.&lt;/strong&gt;
+
+Информацию по работе с этой вики можно найти в [https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents справочном руководстве].
+
+== Начало работы ==
+* [https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Configuration_settings Список возможных настроек];
+* [https://www.mediawiki.org/wiki/Manual:FAQ/ru Часто задаваемые вопросы и ответы по MediaWiki];
+* [https://lists.wikimedia.org/postorius/lists/mediawiki-announce.lists.wikimedia.org/ Рассылка уведомлений о выходе новых версий MediaWiki].
+* [https://www.mediawiki.org/wiki/Special:MyLanguage/Localisation#Translation_resources Перевод MediaWiki на свой язык]
+* [https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Combating_spam Узнайте, как бороться со спамом в вашей вики]</text>
+      <sha1>mbpqtir3kv6nje91ox8qhit10ifhnuu</sha1>
+    </revision>
+    <revision>
+      <id>2</id>
+      <parentid>1</parentid>
+      <timestamp>2026-04-26T20:03:52Z</timestamp>
+      <contributor>
+        <username>Admin</username>
+        <id>2</id>
+      </contributor>
+      <comment>/* Начало работы */</comment>
+      <origin>2</origin>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="4957" sha1="8wstazzzhdgtrxgrza85k4gau53wa60" xml:space="preserve">&lt;strong&gt;MediaWiki успешно установлена.&lt;/strong&gt;
+
+Информацию по работе с этой вики можно найти в [https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents справочном руководстве].
+
+= Документация пользовательского интерфейса =
+
+== Общая структура приложения ==
+Приложение состоит из трёх основных форм:
+
+* Главное окно (MainWindow)
+* Управление ветками/слотами (ControlBranch)
+* Настройки игры (GameConfig)
+
+Каждая форма отвечает за отдельную часть работы с игровыми сохранениями.
+
+---
+
+== Главное окно (MainWindow) ==
+
+[[File:MainWindow.png|thumb|Главное окно приложения]]
+
+Главное окно предназначено для управления играми и сохранениями.
+
+=== Элементы интерфейса ===
+
+==== Список игр ====
+Большая центральная область слева.
+
+* Отображает добавленные игры
+* Позволяет выбирать игру для работы
+* Используется как основная таблица/листинг
+
+==== Кнопка «Удалить» ====
+
+* Удаляет выбранную игру из списка
+* Не влияет на сохранения на диске без подтверждения (если реализовано)
+
+==== Кнопка «Редактировать» ====
+
+* Открывает окно редактирования выбранной игры
+* Позволяет изменить путь к игре и параметры
+
+==== Кнопка «Добавить» ====
+
+* Добавляет новую игру в систему
+* Открывает форму выбора пути
+
+==== Кнопка «Запустить» ====
+
+* Запускает выбранную игру через приложение
+* Использует путь, указанный в конфигурации
+
+==== Выпадающий список «Слот» ====
+
+* Позволяет выбрать слот сохранения
+* Пример: Slot 1, Slot 2 и т.д.
+
+==== Кнопка «Управление сохранениями» ====
+
+* Открывает окно управления слотами и сохранениями
+* Переход в ControlBranch
+
+==== Кнопка «Репозитории» ====
+
+* Открывает список подключённых репозиториев (локальных или серверных)
+* Используется для синхронизации сохранений
+
+---
+
+== Управление слотами (ControlBranch) ==
+
+[[File:ControlBranch.png|thumb|Окно управления слотами]]
+
+Данное окно отвечает за создание и выбор слотов сохранений.
+
+=== Элементы интерфейса ===
+
+==== Область списка слотов ====
+
+* Отображает существующие слоты сохранений
+* Позволяет выбрать активный слот
+
+==== Кнопка «Создать слот» ====
+
+* Создаёт новый слот сохранения
+* Используется для альтернативных прохождений
+
+==== Кнопка «Выбрать» ====
+
+* Устанавливает выбранный слот как активный
+* Возвращает пользователя в главное окно
+
+---
+
+== Конфигурация игры (GameConfig) ==
+
+[[File:GameConfig.png|thumb|Окно настройки параметров игры]]
+
+Окно предназначено для настройки путей и параметров запуска игры.
+
+=== Элементы интерфейса ===
+
+==== Поле «Путь в exe» ====
+
+* Указывает путь к исполняемому файлу игры
+* Используется для запуска игры из приложения
+
+==== Поле «Папка игры» ====
+
+* Указывает корневую директорию игры
+* Используется для поиска ресурсов и сохранений
+
+==== Поле «Путь к сохранениям» ====
+
+* Определяет папку, где хранятся сохранения
+* Может использоваться для синхронизации
+
+==== Кнопка «Отмена» ====
+
+* Отменяет изменения
+* Закрывает окно без сохранения
+
+==== Кнопка «Изменить» ====
+
+* Сохраняет внесённые изменения
+* Обновляет конфигурацию игры</text>
+      <sha1>8wstazzzhdgtrxgrza85k4gau53wa60</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Файл:ControlBranch.png</title>
+    <ns>6</ns>
+    <id>2</id>
+    <revision>
+      <id>3</id>
+      <timestamp>2026-04-26T20:31:35Z</timestamp>
+      <contributor>
+        <username>Admin</username>
+        <id>2</id>
+      </contributor>
+      <origin>3</origin>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="0" sha1="phoiac9h4m842xq45sp7s6u21eteeq1" xml:space="preserve" />
+      <sha1>phoiac9h4m842xq45sp7s6u21eteeq1</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Файл:MainWindow.png</title>
+    <ns>6</ns>
+    <id>3</id>
+    <revision>
+      <id>4</id>
+      <timestamp>2026-04-26T20:34:35Z</timestamp>
+      <contributor>
+        <username>Admin</username>
+        <id>2</id>
+      </contributor>
+      <origin>4</origin>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="0" sha1="phoiac9h4m842xq45sp7s6u21eteeq1" xml:space="preserve" />
+      <sha1>phoiac9h4m842xq45sp7s6u21eteeq1</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Файл:GameConfig.png</title>
+    <ns>6</ns>
+    <id>4</id>
+    <revision>
+      <id>5</id>
+      <timestamp>2026-04-26T20:37:05Z</timestamp>
+      <contributor>
+        <username>Admin</username>
+        <id>2</id>
+      </contributor>
+      <origin>5</origin>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="0" sha1="phoiac9h4m842xq45sp7s6u21eteeq1" xml:space="preserve" />
+      <sha1>phoiac9h4m842xq45sp7s6u21eteeq1</sha1>
+    </revision>
+  </page>
+</mediawiki>
+2026-06-01 06:49:29: my_wiki (ID 37) 4 pages (54.1|54.1/sec all|curr), 5 revs (67.6|67.6/sec all|curr), ETA 2026-06-01 06:49:29 [max 5]

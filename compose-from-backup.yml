@@ -1,0 +1,29 @@
+services:
+  mediawiki:
+    image: mediawiki
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - images:/var/www/html/images
+      - data:/var/www/data
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
+      - ./backup:/backup:ro
+
+  restore:
+    image: mediawiki
+    profiles: ["restore"]
+    depends_on:
+      - mediawiki
+    volumes:
+      - images:/var/www/html/images
+      - data:/var/www/data
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
+      - ./backup:/backup:ro
+    working_dir: /var/www/html
+    entrypoint: ["php", "maintenance/run.php"]
+    command: ["importDump", "/backup/mediawiki-pages.xml"]
+
+volumes:
+  images:
+  data:

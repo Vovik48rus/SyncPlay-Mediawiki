@@ -1,0 +1,20 @@
+# MediaWiki with MariaDB
+#
+# Access via "http://localhost:8080"
+services:
+  mediawiki:
+    image: mediawiki
+    restart: always
+    ports:
+      - 8080:80
+    volumes:
+      - images:/var/www/html/images
+      # After initial setup, download LocalSettings.php to the same directory as
+      # this yaml and uncomment the following line and use compose to restart
+      # the mediawiki service
+      # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+      - data:/var/www/data
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php
+volumes:
+  images:
+  data:
